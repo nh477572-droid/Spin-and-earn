@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin & Earn Game</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #2b3de0, #0a0f4b);
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #startScreen, #gameScreen {
+      display: none;
+      height: 100vh;
+      width: 100vw;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    #startScreen.active, #gameScreen.active {
+      display: flex;
+    }
+
+    button {
+      background: gold;
+      color: #000;
+      border: none;
+      padding: 15px 30px;
+      font-size: 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .wallet {
+      margin-top: 20px;
+      font-size: 24px;
+    }
+
+    .spin-container {
+      position: relative;
+      margin-top: 30px;
+    }
+
+    .wheel {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 8px solid #fff;
+      position: relative;
+      transition: transform 4s cubic-bezier(0.33, 1, 0.68, 1);
+      background: conic-gradient(
+        #ff4747 0deg 45deg,
+        #ffa500 45deg 90deg,
+        #f7d51d 90deg 135deg,
+        #1ecbe1 135deg 180deg,
+        #9b59b6 180deg 225deg,
+        #2ecc71 225deg 270deg,
+        #3498db 270deg 315deg,
+        #ff69b4 315deg 360deg
+      );
+    }
+
+    .arrow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-bottom: 30px solid #fff;
+    }
+
+    #spinBtn {
+      margin-top: 25px;
+      background: orange;
+      font-size: 22px;
+    }
+
+    .rewardText {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 500px) {
+      .wheel {
+        width: 250px;
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Start Screen -->
+  <div id="startScreen" class="active">
+    <h1>🎯 Spin & Earn Game</h1>
+    <button onclick="startGame()">Start Game</button>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="gameScreen">
+    <h2>💰 Wallet: ₹<span id="walletAmount">0</span></h2>
+    <div class="spin-container">
+      <div class="arrow"></div>
+      <div class="wheel" id="wheel"></div>
+    </div>
+    <button id="spinBtn" onclick="spinWheel()">SPIN</button>
+    <div class="rewardText" id="rewardText"></div>
+  </div>
+
+  <script>
+    const startScreen = document.getElementById('startScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const wheel = document.getElementById('wheel');
+    const walletAmount = document.getElementById('walletAmount');
+    const rewardText = document.getElementById('rewardText');
+
+    let wallet = 0;
+    let spinning = false;
+
+    function startGame() {
+      startScreen.classList.remove('active');
+      gameScreen.classList.add('active');
+    }
+
+    function spinWheel() {
+      if (spinning) return;
+      spinning = true;
+      rewardText.textContent = "";
+
+      // Random degree between 2000 - 5000 for smooth spin
+      const randomDegree = 2000 + Math.floor(Math.random() * 3000);
+      wheel.style.transform = `rotate(${randomDegree}deg)`;
+
+      const rewards = [mini , 10, 2.50, 15, 50, 80, 0, 5]; // ₹ amounts
+      setTimeout(() => {
+        const normalized = randomDegree % 360;
+        const index = Math.floor((360 - normalized) / 45) % rewards.length;
+        const reward = rewards[index];
+
+        wallet += reward;
+        walletAmount.textContent = wallet;
+        rewardText.textContent = reward > 0 ? `🎉 You won ₹${reward}!` : `😅 Better luck next time!`;
+        rewardText.textContent = reward > mini  ? `🎉 You won ₹${reward}!` : `1.60!`;
+
+        spinning = false;
+      }, 4500);
+    }
+  </script>
+</body>
+</html>
